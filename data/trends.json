@@ -13,7 +13,11 @@
   "date": "2026-12-07",
   "headline": "AI가 붙이는 할인코드,\n계정 단위로 꺼야 한다",
   "impact": "즉시 반영",
-  "action": "실무: 광고 계정 점검"
+  "action": "실무: 광고 계정 점검",
+  "source_title": "Meta Ads Updates: December 2026 Changelog for Media Buyers",
+  "source_type": "업계 정리 글 (2차 출처)",
+  "stat": "12/7",
+  "stat_label": "도움말 변경일 · 광고 단위 끄기 불가"
  },
  {
   "id": "t02",
@@ -29,7 +33,11 @@
   "date": "2026-12-01",
   "headline": "'뭐 하는 회사야?'\nB2B 광고의 새 공식",
   "impact": "영향 높음",
-  "action": "실무: B2B 캠페인 기획"
+  "action": "실무: B2B 캠페인 기획",
+  "source_title": "\"HD현대는 뭐 하는 회사?\"…정기선 회장이 직접 답했다",
+  "source_type": "언론 보도",
+  "stat": "1,000만",
+  "stat_label": "김우빈 편 조회수 (공개 3주)"
  },
  {
   "id": "t03",
@@ -45,7 +53,11 @@
   "date": "2026-11-06",
   "headline": "광고 세팅은 AI가,\n대행사는 전략으로",
   "impact": "영향 높음",
-  "action": "실무: 제안서 포지셔닝"
+  "action": "실무: 제안서 포지셔닝",
+  "source_title": "진단하는 네이버, 대화하는 카카오…AI 광고비서 선봬",
+  "source_type": "언론 보도",
+  "stat": "12월",
+  "stat_label": "카카오 'AI 크루' 비공개 베타 시작"
  },
  {
   "id": "t04",
@@ -61,7 +73,11 @@
   "date": "2026-11-19",
   "headline": "2027 AI 투자 1순위,\nGEO",
   "impact": "영향 높음",
-  "action": "실무: 온드 콘텐츠 구조화"
+  "action": "실무: 온드 콘텐츠 구조화",
+  "source_title": "검색창 넘어 AI 답변으로…마케터들, 브랜드 노출 전략 다시 짠다",
+  "source_type": "언론 보도 (실무자 105명 조사)",
+  "stat": "20.2%",
+  "stat_label": "2027 AI 투자 1순위 GEO 응답 비율"
  },
  {
   "id": "t05",
@@ -77,7 +93,11 @@
   "date": "2026-12-09",
   "headline": "아마존 1위를\n국내 소재로 역수입",
   "impact": "영향 높음",
-  "action": "실무: 해외 성과 소재화"
+  "action": "실무: 해외 성과 소재화",
+  "source_title": "美·유럽 아마존 휩쓴 K뷰티 … 기초화장품 넘어 헤어·디바이스까지",
+  "source_type": "언론 보도",
+  "stat": "+485%",
+  "stat_label": "미쟝센 아마존 BFCM 매출 (전년 대비)"
  },
  {
   "id": "t06",
@@ -93,7 +113,11 @@
   "date": "2026-12-10",
   "headline": "브랜드 AR 필터,\n개발 없이 기획",
   "impact": "참고",
-  "action": "실무: 참여형 콘텐츠"
+  "action": "실무: 참여형 콘텐츠",
+  "source_title": "December 2026 Digital News Updates: Meta Muse, Google AI Search & More",
+  "source_type": "업계 정리 글 (2차 출처)",
+  "stat": "15분",
+  "stat_label": "인스타그램 스토리 수정 가능 시간"
  },
  {
   "id": "t07",
@@ -109,7 +133,11 @@
   "date": "2026-11-05",
   "headline": "AI 모델 쓰면\n고지·동의 필수",
   "impact": "즉시 반영",
-  "action": "실무: 제작 가이드"
+  "action": "실무: 제작 가이드",
+  "source_title": "December 2026 Digital News Updates: Meta Muse, Google AI Search & More",
+  "source_type": "업계 정리 글 (2차 출처)",
+  "stat": "11/5",
+  "stat_label": "TikTok Shop 단독 앱 출시일"
  },
  {
   "id": "t08",
@@ -125,7 +153,11 @@
   "date": "2026-12-08",
   "headline": "영상 예산은\n소셜 숏폼으로",
   "impact": "참고",
-  "action": "실무: 매체 믹스"
+  "action": "실무: 매체 믹스",
+  "source_title": "Meta, TikTok and YouTube to take 72% of video advertising by 2031",
+  "source_type": "언론 보도 (원 자료: Omdia 전망)",
+  "stat": "72%",
+  "stat_label": "2031년 3사 영상광고 점유 전망"
  },
  {
   "id": "t09",
@@ -141,7 +173,11 @@
   "date": "2026-11-30",
   "headline": "6초 범퍼로\n도달 단가 낮추기",
   "impact": "참고",
-  "action": "실무: 소재 테스트"
+  "action": "실무: 소재 테스트",
+  "source_title": "Meta Ads Updates: December 2026 Changelog for Media Buyers",
+  "source_type": "업계 정리 글 (2차 출처)",
+  "stat": "$29.81",
+  "stat_label": "블랙프라이데이 주간 미국 평균 CPM"
  },
  {
   "id": "t10",
@@ -157,7 +193,11 @@
   "date": "2026-12-10",
   "headline": "PMax 자동 이미지,\n설정부터 확인",
   "impact": "즉시 반영",
-  "action": "실무: 캠페인 설정"
+  "action": "실무: 캠페인 설정",
+  "source_title": "December 2026 Digital News Updates: Meta Muse, Google AI Search & More",
+  "source_type": "업계 정리 글 (2차 출처)",
+  "stat": "기본 ON",
+  "stat_label": "PMax 랜딩 이미지 자동 추출"
  },
  {
   "id": "t11",
@@ -173,7 +213,11 @@
   "date": "2026-12-08",
   "headline": "임원 링크드인이\nAI 검색 자산",
   "impact": "영향 높음",
-  "action": "실무: 임직원 브랜딩"
+  "action": "실무: 임직원 브랜딩",
+  "source_title": "BNO Releases 2027 Marketing Outlook",
+  "source_type": "보도자료 (가트너·포레스터 전망 인용)",
+  "stat": "2배",
+  "stat_label": "가트너 2027년 PR 예산 전망"
  },
  {
   "id": "t12",
@@ -189,7 +233,11 @@
   "date": "2026-12-06",
   "headline": "어려운 기술은\n배우·IP로 번역",
   "impact": "참고",
-  "action": "실무: 크리에이티브 레퍼런스"
+  "action": "실무: 크리에이티브 레퍼런스",
+  "source_title": "배우부터 영화 캐릭터까지…달라진 B2B 광고 공식",
+  "source_type": "언론 보도",
+  "stat": "5편",
+  "stat_label": "삼양그룹 박정민 기술 광고 시리즈"
  },
  {
   "id": "t13",
@@ -205,7 +253,11 @@
   "date": "2026-11-27",
   "headline": "아이는 유튜버로,\n부모는 엘리베이터로",
   "impact": "참고",
-  "action": "실무: 겨울방학 캠페인"
+  "action": "실무: 겨울방학 캠페인",
+  "source_title": "웅진씽크빅, 연말 무료체험 프로모션… 인기 유튜버 앞세워 회원 유치",
+  "source_type": "언론 보도",
+  "stat": "3명",
+  "stat_label": "광고 모델 키즈 유튜버"
  },
  {
   "id": "t14",
@@ -221,7 +273,11 @@
   "date": "2026-12-09",
   "headline": "선물하기는\n신규 고객 유입 채널",
   "impact": "영향 높음",
-  "action": "실무: 연말 커머스 소재"
+  "action": "실무: 연말 커머스 소재",
+  "source_title": "취향 고르고 패키지 더했다… 카카오톡 선물하기 공략한 뷰티·리테일",
+  "source_type": "언론 보도",
+  "stat": "+39%",
+  "stat_label": "'나에게 선물' 거래액 증가 (카카오)"
  },
  {
   "id": "t15",
@@ -237,7 +293,11 @@
   "date": "2026-11-16",
   "headline": "사전예약 + 한정 굿즈\n+ 앱 유입",
   "impact": "참고",
-  "action": "실무: 시즌 일정 역산"
+  "action": "실무: 시즌 일정 역산",
+  "source_title": "크리스마스 케이크부터 이색 한정판까지… 식품·외식업계 시즌 마케팅 봇물",
+  "source_type": "언론 보도",
+  "stat": "22종",
+  "stat_label": "스타벅스×헬로키티 협업 굿즈"
  },
  {
   "id": "t16",
@@ -253,7 +313,11 @@
   "date": "2026-11-26",
   "headline": "기능 다음은\n'향'과 감성",
   "impact": "참고",
-  "action": "실무: 헤어 카테고리 소재"
+  "action": "실무: 헤어 카테고리 소재",
+  "source_title": "향으로 차별화 나선 유통업계…겨울철 소비자 취향 공략",
+  "source_type": "언론 보도",
+  "stat": "+136.7%",
+  "stat_label": "미국 헤어 향수 관심도 증가 (2025, Spate)"
  },
  {
   "id": "t17",
@@ -269,6 +333,10 @@
   "date": "2026-03-30",
   "headline": "성분명이 아니라\n'누구의 어떤 고민'",
   "impact": "참고",
-  "action": "실무: 건기식 콘텐츠"
+  "action": "실무: 건기식 콘텐츠",
+  "source_title": "2026 건강기능식품 시장 트렌드: 검색 데이터로 읽는 '성분'과 '목적'의 재편",
+  "source_type": "업계 리포트 (검색 데이터 분석)",
+  "stat": "2026.03",
+  "stat_label": "자료 기준 시점 · 참고용"
  }
 ]
