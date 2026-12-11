@@ -90,6 +90,30 @@ select.sel{font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid 
 .il li:hover span{color:var(--ac)}
 .il li em{font-style:normal;font-size:11px;font-weight:700;color:var(--ac);background:var(--ac-soft);border-radius:5px;padding:2px 6px;height:fit-content;white-space:nowrap}
 .page[hidden]{display:none}.page{display:flex;flex-direction:column;gap:24px}
+
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.role h3{font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.role h3 i{font-style:normal;width:26px;height:26px;border-radius:8px;background:var(--ac-soft);color:var(--ac);display:grid;place-items:center;font-size:13px}
+.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ck label{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;cursor:pointer}
+.ck input{margin-top:3px;accent-color:var(--ac);width:16px;height:16px;flex:none}
+.ck input:checked+span{color:var(--mut);text-decoration:line-through}
+.itabs{display:flex;flex-wrap:wrap;gap:8px}
+.ihead{display:flex;flex-direction:column;gap:6px;border-left:4px solid var(--ic,var(--ac));padding:4px 0 4px 14px}
+.ihead b{font-size:20px}.ihead span{color:var(--mut);font-size:14px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.idea{display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--ic,var(--ac))}
+.idea .no{font-size:12px;font-weight:700;color:var(--ic,var(--ac))}
+.idea h4{font-size:16px;margin:0;line-height:1.4}
+.idea .fmt{font-size:12px;background:var(--bg);border-radius:6px;padding:4px 8px;width:fit-content;color:var(--mut)}
+.idea p{margin:0;font-size:13.5px;line-height:1.65}
+.idea button{margin-top:auto;border:0;background:none;color:var(--ac);font-weight:600;font-size:12.5px;cursor:pointer;padding:0;text-align:left}
+.ibot{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.kpibox b{display:block;font-size:13px;color:var(--mut);margin-bottom:8px}.kpibox p{margin:0;font-size:15px;font-weight:600;line-height:1.6}
+.dr .use{display:flex;flex-direction:column;gap:10px}
+.dr .use div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.6}
+.dr .use div b{display:block;margin-bottom:2px}.dr .use div small{color:var(--mut)}
+@media (max-width:900px){.roles,.ibot{grid-template-columns:1fr}}
 /* detail drawer */
 .ov{position:fixed;inset:0;background:rgba(20,18,30,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
 .ov.on{opacity:1;pointer-events:auto}
@@ -124,6 +148,7 @@ select.sel{font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid 
   <aside class="side">
     <div class="logo"><i>S</i>SOCIALRING</div>
     <button type="button" class="nav" data-page="brief" aria-current="page">주간 브리핑</button>
+    <button type="button" class="nav" data-page="insight">실무 인사이트</button>
     <button type="button" class="nav" data-page="industry">업종별 보기</button>
     <button type="button" class="nav" data-page="archive">트렌드 아카이브</button>
     <div class="core"><b>이번 주 핵심</b><p>AI가 광고 운영과 검색을 대신하기 시작했어요. 자동화 설정 점검과 AI 검색 대응을 먼저 확인하세요.</p></div>
@@ -144,6 +169,11 @@ select.sel{font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid 
         <div class="box kpi"><div class="l">즉시 반영 필요</div><div class="v"><span id="k-now">—</span>건</div><div class="s c-red">계정·설정 점검 항목</div></div>
         <div class="box kpi"><div class="l">영향 높음</div><div class="v"><span id="k-high">—</span>건</div><div class="s c-ac">기획 반영 검토</div></div>
         <div class="box kpi"><div class="l">팀장 우선 확인</div><div class="v"><span id="k-pri">—</span>건</div><div class="s c-amb">이번 주 내 처리</div></div>
+      </div>
+
+      <div>
+        <div class="bh" style="margin-bottom:12px"><h2 class="sech" style="margin:0">직무별 이번 주 할 일</h2><small>체크하면 이 브라우저에 저장돼요</small></div>
+        <div class="roles" id="roles"></div>
       </div>
 
       <h2 class="sech">이번 주 한눈에</h2>
@@ -200,6 +230,12 @@ select.sel{font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid 
         <span class="meta"><span id="shown">—</span>건 표시 중<button type="button" class="clear" id="clear" hidden>필터 초기화</button></span>
       </div>
       <div class="cards" id="cards"></div>
+    </section>
+
+    <section class="page" id="insight" hidden>
+      <div class="bh"><h2 class="sech" style="margin:0">실무 인사이트</h2><small>이번 주 이슈를 업종별 기획 아이디어로 바꿨어요</small></div>
+      <div class="itabs" id="itabs"></div>
+      <div id="ibody" style="display:flex;flex-direction:column;gap:20px"></div>
     </section>
 
     <section class="page" id="industry" hidden>
@@ -324,6 +360,25 @@ function indPage(){
     if(!rows.length)ul.appendChild(E('li','empty','이번 주 해당 이슈 없음'));b.appendChild(ul);el.appendChild(b);});
 }
 
+
+let I={industries:[],roles:[]};let curInd=0;
+function ckItem(key,text){const li=E('li');const lb=E('label');const cb=E('input');cb.type='checkbox';const k='srck:'+key;
+  try{cb.checked=localStorage.getItem(k)==='1';}catch(e){}cb.addEventListener('change',()=>{try{localStorage.setItem(k,cb.checked?'1':'0');}catch(e){}});
+  lb.append(cb,E('span',null,text));li.appendChild(lb);return li;}
+function roles(){const el=document.getElementById('roles');el.replaceChildren();const ic=['기','퍼','콘'];
+  I.roles.forEach((r,i)=>{const b=E('div','box role');const h=E('h3');h.append(E('i',null,ic[i]||'•'),document.createTextNode(r.role));b.appendChild(h);
+    const ul=E('ul','ck');r.todo.forEach((x,j)=>ul.appendChild(ckItem('role-'+i+'-'+j,x)));b.appendChild(ul);el.appendChild(b);});}
+function insight(){const tabs=document.getElementById('itabs');tabs.replaceChildren();
+  I.industries.forEach((d,i)=>{const b=E('button','chip',d.industry);b.type='button';b.setAttribute('aria-pressed',i===curInd?'true':'false');b.addEventListener('click',()=>{curInd=i;insight();});tabs.appendChild(b);});
+  const d=I.industries[curInd];const body=document.getElementById('ibody');body.replaceChildren();if(!d)return;body.style.setProperty('--ic',d.color);
+  const h=E('div','ihead');h.append(E('b',null,d.industry+' 이번 주 포인트'),E('span',null,d.summary));body.appendChild(h);
+  const g=E('div','ideas');d.ideas.forEach((x,i)=>{const c=E('div','box idea');c.append(E('span','no','IDEA '+(i+1)),E('h4',null,x.title),E('span','fmt',x.format),E('p',null,x.how));
+    const t=T.find(r=>r.id===x.ref);if(t){const btn=E('button',null,'근거 이슈: '+t.headline.replace(/\n/g,' ')+' →');btn.type='button';btn.addEventListener('click',()=>openD(t));c.appendChild(btn);}g.appendChild(c);});
+  body.appendChild(g);
+  const bot=E('div','ibot');const cb=E('div','box');cb.appendChild(E('div','bh')).append(E('h2',null,'실행 전 체크리스트'));const ul=E('ul','ck');d.check.forEach((x,j)=>ul.appendChild(ckItem('ind-'+d.industry+'-'+j,x)));cb.appendChild(ul);
+  const kb=E('div','box kpibox');kb.append(E('b',null,'이번 주 추천 성과 지표'),E('p',null,d.kpi));bot.append(cb,kb);body.appendChild(bot);}
+function relIdeas(r){const out=[];I.industries.forEach(d=>d.ideas.forEach(x=>{if(x.ref===r.id)out.push([d.industry,x]);}));return out;}
+
 // detail drawer
 const ov=document.getElementById('ov'),dr=document.getElementById('dr'),din=document.getElementById('dr-in');let lastFocus=null;
 function openD(r){
@@ -337,6 +392,7 @@ function openD(r){
   String(r.summary||'').split(/(?<=[.요다])\s+/).filter(s=>s.trim()).forEach(s=>ul.appendChild(E('li',null,s.trim())));w.appendChild(ul);din.appendChild(w);
   const ins=E('div');ins.appendChild(E('h4',null,'우리 브랜드·콘텐츠 기획 시사점'));ins.appendChild(E('div','ins',r.insight));din.appendChild(ins);
   const act=E('div','act');act.append(E('span',null,'실무'),document.createTextNode(String(r.action||'').replace(/^실무:\s*/,'')));din.appendChild(act);
+  const ri=relIdeas(r);if(ri.length){const u=E('div');u.appendChild(E('h4',null,'이 이슈로 바로 써먹기'));const w2=E('div','use');ri.forEach(([ind,x])=>{const c=E('div');c.append(E('b',null,x.title),E('small',null,ind+' · '+x.format));c.appendChild(E('div',null,x.how)).style.cssText='border:0;padding:4px 0 0;';w2.appendChild(c);});u.appendChild(w2);din.appendChild(u);}
   const sb=E('div');sb.appendChild(E('h4',null,'출처'));const box=E('div','srcbox');
   const row=(k,v)=>{const d=E('div','row');d.append(E('span',null,k),E('span',null,v));box.appendChild(d);};
   row('기사 제목',r.source_title||'—');row('매체',r.source);row('유형',r.source_type||'—');row('게재일',fmtD(r.date));
@@ -357,9 +413,10 @@ document.getElementById('clear').addEventListener('click',()=>{st.ind='';documen
 function go(p){document.querySelectorAll('.page').forEach(s=>s.hidden=s.id!==p);document.querySelectorAll('.nav').forEach(b=>b.dataset.page===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));window.scrollTo(0,0);}
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 
-Promise.all(['trends','priorities','signals'].map(n=>fetch('data/'+n+'.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json();}))).then(([t,p,s])=>{
-  T=t;P=p;S=s;kpis();vizSec();vizHeat();vizImp();pri();sig();cards();indPage();
+Promise.all(['trends','priorities','signals','insights'].map(n=>fetch('data/'+n+'.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json();}))).then(([t,p,s,ins])=>{
+  T=t;P=p;S=s;I=ins;roles();insight();kpis();vizSec();vizHeat();vizImp();pri();sig();cards();indPage();
   const h=location.hash;if(h.startsWith('#issue-')){const r=T.find(x=>x.id===h.slice(7));if(r)openD(r);}
+  else if(['insight','industry','archive'].includes(h.slice(1)))go(h.slice(1));
 }).catch(()=>{document.getElementById('cards').replaceChildren(E('p','empty','데이터를 불러오지 못했어요. 잠시 후 새로고침해 주세요.'));});
 </script>
 </body></html>
