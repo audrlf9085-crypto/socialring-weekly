@@ -114,6 +114,30 @@ select.sel{font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid 
 .dr .use div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.6}
 .dr .use div b{display:block;margin-bottom:2px}.dr .use div small{color:var(--mut)}
 @media (max-width:900px){.roles,.ibot{grid-template-columns:1fr}}
+
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.ref{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.thumb{position:relative;background:#f1f0f5;height:440px;overflow:hidden}
+.thumb iframe{width:100%;height:560px;border:0;display:block;margin-top:-1px}
+.thumb.yt{height:auto;aspect-ratio:16/9}
+.thumb.yt img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#2a2540,#6b4ce6);color:#fff;text-align:center;padding:16px}
+.thumb .ph b{font-size:22px}.thumb .ph span{font-size:12px;opacity:.85}
+.play{width:54px;height:38px;border-radius:10px;background:#ff0033;display:grid;place-items:center}
+.play::after{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:3px}
+.thumb a.cover{position:absolute;inset:0}
+.rank{position:absolute;top:10px;left:10px;background:rgba(20,18,30,.8);color:#fff;font-weight:800;font-size:13px;border-radius:8px;padding:4px 9px;z-index:2}
+.rbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.rmeta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pf{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:6px;color:#fff}
+.pf.ig{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)}.pf.yt{background:#ff0033}
+.mt{font-size:12px;font-weight:700;color:var(--ac);background:var(--ac-soft);padding:3px 8px;border-radius:6px}
+.rbody h3{font-size:15.5px;margin:0;line-height:1.45}
+.rbody p{margin:0;font-size:13px;line-height:1.65;color:var(--fg)}
+.rbody p::before{content:"💡 ";}
+.rfoot{margin-top:auto;display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mut);border-top:1px solid var(--line);padding-top:10px}
+.rfoot a{color:var(--mut)}
+.rnote{font-size:12.5px;color:var(--mut);background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;line-height:1.6}
 /* detail drawer */
 .ov{position:fixed;inset:0;background:rgba(20,18,30,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
 .ov.on{opacity:1;pointer-events:auto}
@@ -149,6 +173,7 @@ select.sel{font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid 
     <div class="logo"><i>S</i>SOCIALRING</div>
     <button type="button" class="nav" data-page="brief" aria-current="page">주간 브리핑</button>
     <button type="button" class="nav" data-page="insight">실무 인사이트</button>
+    <button type="button" class="nav" data-page="refs">콘텐츠 레퍼런스</button>
     <button type="button" class="nav" data-page="industry">업종별 보기</button>
     <button type="button" class="nav" data-page="archive">트렌드 아카이브</button>
     <div class="core"><b>이번 주 핵심</b><p>AI가 광고 운영과 검색을 대신하기 시작했어요. 자동화 설정 점검과 AI 검색 대응을 먼저 확인하세요.</p></div>
@@ -236,6 +261,13 @@ select.sel{font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid 
       <div class="bh"><h2 class="sech" style="margin:0">실무 인사이트</h2><small>이번 주 이슈를 업종별 기획 아이디어로 바꿨어요</small></div>
       <div class="itabs" id="itabs"></div>
       <div id="ibody" style="display:flex;flex-direction:column;gap:20px"></div>
+    </section>
+
+    <section class="page" id="refs" hidden>
+      <div class="bh"><h2 class="sech" style="margin:0">콘텐츠 제작 레퍼런스</h2><small>최근 화제·조회수·댓글이 높은 인스타그램·유튜브 콘텐츠</small></div>
+      <div class="chips" id="rtabs"></div>
+      <div class="rgrid" id="rgrid"></div>
+      <p class="rnote">순위는 각 카드에 적힌 공개 지표(조회수·댓글 수·판매량) 기준이에요. 인스타그램 지표는 릴스 분석 서비스 hypenow의 주간 리포트, 유튜브 지표는 언론 보도 수치를 따랐어요. 인스타그램 미리보기는 게시물이 비공개로 바뀌거나 삭제되면 보이지 않을 수 있어요.</p>
     </section>
 
     <section class="page" id="industry" hidden>
@@ -379,6 +411,25 @@ function insight(){const tabs=document.getElementById('itabs');tabs.replaceChild
   const kb=E('div','box kpibox');kb.append(E('b',null,'이번 주 추천 성과 지표'),E('p',null,d.kpi));bot.append(cb,kb);body.appendChild(bot);}
 function relIdeas(r){const out=[];I.industries.forEach(d=>d.ideas.forEach(x=>{if(x.ref===r.id)out.push([d.industry,x]);}));return out;}
 
+
+let RF=[];const RCATS=['F&B','뷰티','B to B','건기식','카페','오프라인 매장','인플루언서','일반인 대상'];let curR='F&B';
+function refCard(r,i){
+  const c=E('article','box ref');const th=E('div','thumb');
+  if(r.platform==='instagram'&&/^[\w-]+$/.test(r.code||'')){const f=document.createElement('iframe');f.src='https://www.instagram.com/p/'+r.code+'/embed/';f.loading='lazy';f.setAttribute('scrolling','no');f.title=r.account+' 인스타그램 게시물';th.appendChild(f);}
+  else if(r.platform==='youtube'&&/^[\w-]{11}$/.test(r.code||'')){th.classList.add('yt');const im=E('img');im.src='https://i.ytimg.com/vi/'+r.code+'/hqdefault.jpg';im.alt=r.title;im.loading='lazy';th.appendChild(im);
+    const a=E('a','cover');a.href='https://www.youtube.com/watch?v='+r.code;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','유튜브에서 보기');th.appendChild(a);}
+  else{th.classList.add('yt');const ph=E('div','ph');ph.append(E('div','play'),E('b',null,r.metric),E('span',null,r.account+' · 썸네일 준비 중'));th.appendChild(ph);
+    const a=E('a','cover');a.href='https://www.youtube.com/results?search_query='+encodeURIComponent(r.title.split(/[,—]/)[0]);a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','유튜브에서 찾기');th.appendChild(a);}
+  th.appendChild(E('span','rank',String(i+1)));c.appendChild(th);
+  const b=E('div','rbody');const m=E('div','rmeta');m.append(E('span','pf '+(r.platform==='instagram'?'ig':'yt'),(r.platform==='instagram'?'Instagram ':'YouTube ')+r.format),E('span','mt',r.metric));b.appendChild(m);
+  b.appendChild(E('h3',null,r.title));b.appendChild(E('p',null,r.insight));
+  const f=E('div','rfoot');f.appendChild(E('span',null,r.account+' · '+r.date));const u=safe(r.source_url);if(u){const a=E('a',null,'출처: '+r.source+' ↗');a.href=u;a.target='_blank';a.rel='noopener';f.appendChild(a);}else f.appendChild(E('span',null,r.source));b.appendChild(f);
+  c.appendChild(b);return c;}
+function refs(){const tabs=document.getElementById('rtabs');tabs.replaceChildren();
+  RCATS.forEach(k=>{const n=RF.filter(r=>r.cat===k).length;const b=E('button','chip',k+' '+n);b.type='button';b.setAttribute('aria-pressed',k===curR?'true':'false');b.addEventListener('click',()=>{curR=k;refs();});tabs.appendChild(b);});
+  const g=document.getElementById('rgrid');const rows=RF.filter(r=>r.cat===curR);
+  g.replaceChildren(...(rows.length?rows.map(refCard):[E('p','empty','이번 주는 공개 지표로 확인된 '+curR+' 사례를 찾지 못했어요. 다음 호에서 보강할게요.')]));}
+
 // detail drawer
 const ov=document.getElementById('ov'),dr=document.getElementById('dr'),din=document.getElementById('dr-in');let lastFocus=null;
 function openD(r){
@@ -413,10 +464,10 @@ document.getElementById('clear').addEventListener('click',()=>{st.ind='';documen
 function go(p){document.querySelectorAll('.page').forEach(s=>s.hidden=s.id!==p);document.querySelectorAll('.nav').forEach(b=>b.dataset.page===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));window.scrollTo(0,0);}
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 
-Promise.all(['trends','priorities','signals','insights'].map(n=>fetch('data/'+n+'.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json();}))).then(([t,p,s,ins])=>{
-  T=t;P=p;S=s;I=ins;roles();insight();kpis();vizSec();vizHeat();vizImp();pri();sig();cards();indPage();
+Promise.all(['trends','priorities','signals','insights','refs'].map(n=>fetch('data/'+n+'.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json();}))).then(([t,p,s,ins,rf])=>{
+  T=t;P=p;S=s;I=ins;RF=rf;refs();roles();insight();kpis();vizSec();vizHeat();vizImp();pri();sig();cards();indPage();
   const h=location.hash;if(h.startsWith('#issue-')){const r=T.find(x=>x.id===h.slice(7));if(r)openD(r);}
-  else if(['insight','industry','archive'].includes(h.slice(1)))go(h.slice(1));
+  else if(['insight','refs','industry','archive'].includes(h.slice(1)))go(h.slice(1));
 }).catch(()=>{document.getElementById('cards').replaceChildren(E('p','empty','데이터를 불러오지 못했어요. 잠시 후 새로고침해 주세요.'));});
 </script>
 </body></html>
