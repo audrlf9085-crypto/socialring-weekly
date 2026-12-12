@@ -412,7 +412,7 @@ function insight(){const tabs=document.getElementById('itabs');tabs.replaceChild
 function relIdeas(r){const out=[];I.industries.forEach(d=>d.ideas.forEach(x=>{if(x.ref===r.id)out.push([d.industry,x]);}));return out;}
 
 
-let RF=[];const RCATS=['F&B','뷰티','B to B','건기식','카페','오프라인 매장','인플루언서','일반인 대상'];let curR='F&B';
+let RF=[];const RCATS=['F&B','뷰티','B to B','건기식','카페','오프라인 매장','인플루언서','일반인 대상','AI 콘텐츠'];let curR='F&B';
 function refCard(r,i){
   const c=E('article','box ref');const th=E('div','thumb');
   if(r.platform==='instagram'&&/^[\w-]+$/.test(r.code||'')){const f=document.createElement('iframe');f.src='https://www.instagram.com/p/'+r.code+'/embed/';f.loading='lazy';f.setAttribute('scrolling','no');f.title=r.account+' 인스타그램 게시물';th.appendChild(f);}
