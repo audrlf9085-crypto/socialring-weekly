@@ -56,20 +56,6 @@
   "date": "2026-11-22~28"
  },
  {
-  "cat": "뷰티",
-  "platform": "instagram",
-  "format": "릴스",
-  "code": "DgMCTfep6a2",
-  "account": "@ifyoulovemeornot",
-  "metric": "조회 109,930",
-  "sort": "조회수",
-  "title": "네이밍 립글레이즈 세트, 미출시 틴트를 증정으로",
-  "insight": "'아직 안 나온 제품'을 증정으로 주는 한정감이 팔로워 대비 높은 조회를 만들었어요. 신제품 사전 노출 수단으로도 쓸 만해요.",
-  "source": "hypenow 올영세일 직전 주",
-  "source_url": "https://www.hypenow.io/contents/2026-11-22_2026-11-28-oy-sale-brands/analysis-report",
-  "date": "2026-11-22~28"
- },
- {
   "cat": "인플루언서",
   "platform": "instagram",
   "format": "릴스",
@@ -418,5 +404,47 @@
   "source": "glu.tv AI 광고 모음",
   "source_url": "https://glu.tv/ads/",
   "date": "2026-12 목록"
+ },
+ {
+  "cat": "뷰티",
+  "platform": "instagram",
+  "format": "릴스",
+  "code": "DgcuzhnScmg",
+  "account": "@hukusuke831",
+  "metric": "조회 545,127",
+  "sort": "조회수",
+  "title": "일본 인플루언서가 큐텐 메가와리에서 페리페라를 소개한 공구 릴스",
+  "insight": "일본 공구 릴스 상위권이에요. 판매처·기간 한정을 분명히 밝힌 구성이 성과가 좋아, 일본 진출 브랜드 가이드의 본보기로 쓰기 좋아요.",
+  "source": "hypenow 일본 공구 뷰티 릴스 분석",
+  "source_url": "https://www.hypenow.io/contents/2026-09-01_2026-12-09-japan-groupbuy/analysis-report",
+  "date": "2026-12 초"
+ },
+ {
+  "cat": "F&B",
+  "platform": "youtube",
+  "format": "광고 영상",
+  "code": "",
+  "account": "짐빔",
+  "metric": "공개 1주 조회 670만",
+  "sort": "바이럴",
+  "title": "장원영이 모델인 9개 브랜드를 한 광고에 모은 짐빔 캠페인",
+  "insight": "같은 모델을 쓰는 브랜드를 한데 모은 구조 자체가 화제가 됐어요. 모델 공유 브랜드와 크로스 광고를 기획할 때 참고하세요.",
+  "source": "오픈애즈 마케띵킹 2026 캠페인 시상식",
+  "source_url": "https://www.openads.co.kr/content/contentDetail?contsId=21549",
+  "date": "2026-12-08"
+ },
+ {
+  "cat": "F&B",
+  "platform": "youtube",
+  "format": "광고 영상",
+  "code": "",
+  "account": "롯데리아",
+  "metric": "버거 2주 100만 개 판매",
+  "sort": "최근 이슈",
+  "title": "자사 메뉴를 혹평하던 침착맨을 모델로 쓴 롯데리아 광고",
+  "insight": "비판하던 사람을 모델로 세우는 반전이 2030 구매(70%)로 이어졌어요. 솔직한 리뷰형 크리에이터 기용 시 참고할 만해요.",
+  "source": "오픈애즈 마케띵킹 2026 캠페인 시상식",
+  "source_url": "https://www.openads.co.kr/content/contentDetail?contsId=21549",
+  "date": "2026-12-08"
  }
 ]
