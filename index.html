@@ -165,6 +165,17 @@ select.sel{font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid 
 .btn:hover{filter:brightness(1.08)}
 @media (max-width:1100px){.viz{grid-template-columns:1fr 1fr}.viz .heatbox{grid-column:1/-1;order:3}}
 @media (max-width:900px){.two{grid-template-columns:1fr}}
+.al-form{display:flex;flex-direction:column;gap:14px;margin-bottom:16px}
+.al-q{display:flex;gap:10px}.al-q input{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px}
+.al-q input:focus,.al-opts select:focus{outline:2px solid var(--ac2);border-color:var(--ac)}.al-q .btn{border:0;cursor:pointer;white-space:nowrap}
+.al-opts{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:13px;color:var(--mut)}
+.al-opts label{display:flex;align-items:center;gap:6px}.al-opts select{font:inherit;font-size:13px;color:var(--fg);padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.al-ck input{accent-color:var(--ac);width:16px;height:16px}.al-hint{margin:0;font-size:12.5px;color:var(--mut)}
+.al-mine{margin-bottom:16px}.al-mine .chip{display:inline-flex;gap:6px;align-items:center}.al-mine .chip i{font-style:normal;color:var(--mut);font-size:15px;line-height:1}
+.al-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-bottom:16px}
+.al-card h3{font-size:16px;margin:0 0 12px}.al-card h4{font-size:12px;color:var(--mut);margin:14px 0 8px;font-weight:600}
+.al-card .chip{font-size:12.5px;padding:6px 12px}.al-card .chip.kw{background:var(--ac-soft);border-color:transparent;color:var(--ac)}
+.al-tips ul{margin:0;padding-left:18px;line-height:1.8;font-size:14px}
 @media (max-width:760px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid var(--line);padding:12px 16px}.logo{margin:0 12px 0 0}.core{display:none}.nav{padding:8px 12px;font-size:14px}.main{padding:16px}.viz{grid-template-columns:1fr}.dr-in{padding:20px}}
 @media print{.side,.ov,.dr{display:none}.app{grid-template-columns:1fr}}
 </style></head><body>
@@ -174,6 +185,7 @@ select.sel{font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid 
     <button type="button" class="nav" data-page="brief" aria-current="page">주간 브리핑</button>
     <button type="button" class="nav" data-page="insight">실무 인사이트</button>
     <button type="button" class="nav" data-page="refs">콘텐츠 레퍼런스</button>
+    <button type="button" class="nav" data-page="adlib">메타 광고 라이브러리</button>
     <button type="button" class="nav" data-page="industry">업종별 보기</button>
     <button type="button" class="nav" data-page="archive">트렌드 아카이브</button>
     <div class="core"><b>이번 주 핵심</b><p>AI 콘텐츠는 라벨을 달아야 노출되고, AI 검색으로 들어온 손님은 더 잘 사요. 연말엔 IP 협업과 정시 캠페인을 챙기세요.</p></div>
@@ -268,6 +280,24 @@ select.sel{font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid 
       <div class="chips" id="rtabs"></div>
       <div class="rgrid" id="rgrid"></div>
       <p class="rnote">순위는 각 카드에 적힌 공개 지표(조회수·댓글 수·판매량) 기준이에요. 인스타그램 지표는 릴스 분석 서비스 hypenow의 주간 리포트, 유튜브 지표는 언론 보도 수치를 따랐어요. 인스타그램 미리보기는 게시물이 비공개로 바뀌거나 삭제되면 보이지 않을 수 있어요.</p>
+    </section>
+
+    <section class="page" id="adlib" hidden>
+      <div class="bh"><h2 class="sech" style="margin:0">메타 광고 라이브러리</h2><small>페이스북·인스타그램에 지금 나가는 광고를 바로 찾아봐요</small></div>
+      <form class="box al-form" id="al-form">
+        <div class="al-q"><input id="al-q" type="search" placeholder="브랜드명 또는 키워드 (예: 올리브영, 선크림)" autocomplete="off" aria-label="검색어"><button type="submit" class="btn">광고 찾기 ↗</button></div>
+        <div class="al-opts">
+          <label>국가<select id="al-country"><option value="KR">한국</option><option value="ALL">전체 국가</option><option value="US">미국</option><option value="JP">일본</option><option value="GB">영국</option></select></label>
+          <label>상태<select id="al-status"><option value="active">게재 중</option><option value="all">전체(종료 포함)</option></select></label>
+          <label>소재<select id="al-media"><option value="all">전체</option><option value="video">영상</option><option value="image">이미지</option></select></label>
+          <label>플랫폼<select id="al-plat"><option value="">전체</option><option value="instagram">인스타그램</option><option value="facebook">페이스북</option></select></label>
+          <label class="al-ck"><input type="checkbox" id="al-exact">정확히 일치</label>
+        </div>
+        <p class="al-hint">검색하면 Meta 광고 라이브러리가 새 탭에서 열려요. 로그인 없이 볼 수 있어요.</p>
+      </form>
+      <div class="box al-mine"><div class="bh" style="margin-bottom:10px"><h2>내 관심 브랜드</h2><small>이 브라우저에만 저장돼요</small></div><div class="chips" id="al-mine"></div></div>
+      <div class="al-grid" id="al-grid"></div>
+      <div class="box al-tips"><div class="bh" style="margin-bottom:8px"><h2>광고 볼 때 이렇게 보세요</h2></div><ul id="al-tips"></ul></div>
     </section>
 
     <section class="page" id="industry" hidden>
@@ -470,13 +500,37 @@ function jump(){document.getElementById('changes').scrollIntoView({behavior:'smo
 document.querySelectorAll('[data-group]').forEach(g=>g.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>setFilter(g.dataset.group,b.dataset.v))));
 document.getElementById('ind').addEventListener('change',e=>{st.ind=e.target.value;cards();});
 document.getElementById('clear').addEventListener('click',()=>{st.ind='';document.getElementById('ind').value='';setFilter('region','');setFilter('section','');});
+// meta ad library
+const AL_KEY='sr-adlib-mine';
+function alUrl(q,o){o=o||{};const g=id=>document.getElementById(id);
+  const p=new URLSearchParams({active_status:o.status||g('al-status').value,ad_type:'all',country:o.country||g('al-country').value,is_targeted_country:'false',media_type:o.media||g('al-media').value,q:q,search_type:(o.exact!=null?o.exact:g('al-exact').checked)?'keyword_exact_phrase':'keyword_unordered'});
+  const pl=o.plat!=null?o.plat:g('al-plat').value;if(pl)p.set('publisher_platforms[0]',pl);
+  return 'https://www.facebook.com/ads/library/?'+p.toString();}
+function alOpen(q){q=String(q||'').trim();if(!q)return;window.open(alUrl(q),'_blank','noopener');}
+function alMineGet(){try{return JSON.parse(localStorage.getItem(AL_KEY)||'[]').filter(x=>typeof x==='string');}catch(e){return [];}}
+function alMineSet(a){try{localStorage.setItem(AL_KEY,JSON.stringify(a.slice(0,30)));}catch(e){}alMine();}
+function alChip(q,cls){const b=E('button','chip'+(cls?' '+cls:''),q);b.type='button';b.title='"'+q+'" 광고 보기';b.addEventListener('click',()=>alOpen(q));return b;}
+function alMine(){const box=document.getElementById('al-mine'),m=alMineGet();
+  const add=E('button','chip','+ 추가');add.type='button';add.addEventListener('click',()=>{const v=(document.getElementById('al-q').value||'').trim()||prompt('추가할 브랜드명');if(v&&v.trim()&&!m.includes(v.trim()))alMineSet([v.trim(),...m]);});
+  box.replaceChildren(...m.map(q=>{const b=alChip(q);const x=E('i',null,'×');x.setAttribute('role','button');x.setAttribute('aria-label',q+' 삭제');x.addEventListener('click',e=>{e.stopPropagation();alMineSet(alMineGet().filter(y=>y!==q));});b.appendChild(x);return b;}),add);
+  if(!m.length)box.prepend(E('span','al-hint','검색창에 브랜드명을 쓰고 ‘+ 추가’를 누르면 여기 저장돼요. 클라이언트·경쟁사를 넣어두세요.'));}
+function adlib(d){
+  document.getElementById('al-form').addEventListener('submit',e=>{e.preventDefault();alOpen(document.getElementById('al-q').value);});
+  alMine();if(!d)return;
+  document.getElementById('al-grid').replaceChildren(...(d.industries||[]).map(ind=>{const c=E('div','box al-card');c.appendChild(E('h3',null,ind.name));
+    c.appendChild(E('h4',null,'주요 브랜드'));const b=E('div','chips');(ind.brands||[]).forEach(q=>b.appendChild(alChip(q)));c.appendChild(b);
+    if((ind.keywords||[]).length){c.appendChild(E('h4',null,'키워드로 보기'));const k=E('div','chips');ind.keywords.forEach(q=>k.appendChild(alChip(q,'kw')));c.appendChild(k);}
+    return c;}));
+  document.getElementById('al-tips').replaceChildren(...(d.tips||[]).map(t=>E('li',null,t)));}
+fetch('data/adlib.json?v='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null).then(adlib);
+
 function go(p){document.querySelectorAll('.page').forEach(s=>s.hidden=s.id!==p);document.querySelectorAll('.nav').forEach(b=>b.dataset.page===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));window.scrollTo(0,0);}
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 
 Promise.all(['trends','priorities','signals','insights','refs'].map(n=>fetch('data/'+n+'.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json();}))).then(([t,p,s,ins,rf])=>{
   T=t;P=p;S=s;I=ins;RF=rf;refs();roles();insight();kpis();vizSec();vizHeat();vizImp();pri();sig();cards();indPage();
   const h=location.hash;if(h.startsWith('#issue-')){const r=T.find(x=>x.id===h.slice(7));if(r)openD(r);}
-  else if(['insight','refs','industry','archive'].includes(h.slice(1)))go(h.slice(1));
+  else if(['insight','refs','adlib','industry','archive'].includes(h.slice(1)))go(h.slice(1));
 }).catch(()=>{document.getElementById('cards').replaceChildren(E('p','empty','데이터를 불러오지 못했어요. 잠시 후 새로고침해 주세요.'));});
 </script>
 </body></html>
