@@ -224,20 +224,6 @@
   "date": "2026-11-26~29"
  },
  {
-  "cat": "F&B",
-  "platform": "youtube",
-  "format": "유튜브 예능",
-  "code": "",
-  "account": "스튜디오 ㄷㄷㄹ (도드람)",
-  "metric": "채널 누적 563만 회",
-  "sort": "누적 조회",
-  "title": "도드람, 광고 대신 자체 유튜브 예능 '픽플레이스'",
-  "insight": "제품을 직접 팔지 않고 출연자가 장소·음식을 즐기는 중에 자연스럽게 노출. 브랜드 채널을 '예능 IP'로 키우는 사례예요.",
-  "source": "뉴스탭",
-  "source_url": "https://www.newstap.co.kr/news/articleView.html?idxno=337587",
-  "date": "2026-11-11"
- },
- {
   "cat": "카페",
   "platform": "youtube",
   "format": "영상",
@@ -446,5 +432,19 @@
   "source": "오픈애즈 마케띵킹 2026 캠페인 시상식",
   "source_url": "https://www.openads.co.kr/content/contentDetail?contsId=21549",
   "date": "2026-12-08"
+ },
+ {
+  "cat": "F&B",
+  "platform": "instagram",
+  "format": "릴스",
+  "code": "",
+  "account": "@ggmozi_mozi",
+  "metric": "조회 453,748",
+  "sort": "조회수",
+  "title": "하리보 신젤리를 얼려서 바삭하게 먹어 보는 리뷰",
+  "insight": "'얼려 먹기'처럼 먹는 방법을 바꾸는 한 가지 실험이 F&B 1위를 했어요. 제품 하나로 따라 하기 쉬운 섭취법 실험을 제안해 보세요.",
+  "source": "hypenow 카테고리별 Top 10 (12/12~15)",
+  "source_url": "https://www.hypenow.io/contents/2026-12-12_2026-12-15/analysis-report",
+  "date": "2026-12-12~15"
  }
 ]
